@@ -1,0 +1,246 @@
+:root {
+  font:
+    16px/1.3 system-ui,
+    sans-serif;
+  color: #211c18;
+  background: #f6f0e2;
+  --red: #bd3019;
+  --muted: #665c50;
+  --rule: 1px solid #a39988;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+main {
+  width: min(100%, 890px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 390px);
+  column-gap: clamp(36px, 7vw, 96px);
+  align-items: center;
+}
+header,
+figcaption,
+button.choose {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header {
+  align-self: end;
+  padding-bottom: 16px;
+  border-bottom: 2px solid;
+  margin-bottom: 34px;
+  font-weight: 600;
+  font-size: 14px;
+  align-items: baseline;
+}
+h1 {
+  margin: 0;
+  font:
+    italic 900 74px/0.95 Georgia,
+    serif;
+  letter-spacing: -0.06em;
+}
+figure {
+  grid-area: 1 / 1 / 3;
+  margin: 0;
+  width: min(100%, max(275px, 45svh));
+  justify-self: center;
+}
+.story {
+  aspect-ratio: 9 / 16;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+}
+.story[data-dragging='true'] {
+  outline: 4px solid var(--red);
+}
+canvas {
+  width: 100%;
+  animation: spin linear infinite;
+  pointer-events: none;
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+figcaption {
+  font-size: 14px;
+  gap: 12px;
+}
+figcaption span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+button {
+  font: inherit;
+  font-weight: 650;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0;
+}
+button:focus-visible {
+  outline: 3px solid #21589d;
+  outline-offset: 3px;
+}
+button:disabled {
+  cursor: progress;
+}
+button:hover:enabled {
+  color: var(--red);
+}
+figcaption button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+figcaption button::before {
+  content: '';
+  display: block;
+}
+.pause::before {
+  width: 4px;
+  height: 11px;
+  border-inline: 3px solid;
+  box-sizing: content-box;
+}
+.resume::before {
+  border: 6px solid transparent;
+  border-left: 9px solid;
+  border-right: 0;
+}
+section {
+  align-self: start;
+}
+button.choose {
+  width: 100%;
+  min-height: 58px;
+  border-radius: 3px;
+  justify-content: center;
+  gap: 10px;
+  background: var(--red);
+  color: white;
+  font-size: 18px;
+}
+button.choose:hover:enabled {
+  background: #a22812;
+  color: white;
+}
+svg {
+  width: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.hint,
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+.hint {
+  margin: 10px 0 0;
+}
+.exports {
+  margin: 32px 0 22px;
+  border-top: var(--rule);
+}
+.exports button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr auto;
+  gap: 4px;
+  align-items: center;
+  text-align: left;
+  padding: 17px 4px;
+  border-bottom: var(--rule);
+  font-size: 18px;
+}
+small {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 450;
+}
+.exports svg {
+  grid-area: 1 / 2 / 3;
+}
+[role='alert'] {
+  color: #982713;
+  font-size: 14px;
+}
+[role='alert']:empty {
+  display: none;
+}
+@media (pointer: coarse) {
+  .hint {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  body {
+    padding: 16px 22px;
+  }
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 420px;
+  }
+  header {
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    font-size: 13px;
+  }
+  h1 {
+    font-size: 44px;
+  }
+  figure {
+    grid-area: auto;
+    width: min(100%, max(160px, calc((100svh - 335px) * 0.5625)));
+  }
+  figcaption {
+    font-size: 13px;
+  }
+  button.choose {
+    min-height: 50px;
+    margin-top: 6px;
+    font-size: 17px;
+  }
+  .exports {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 17px 0 14px;
+  }
+  .exports button {
+    display: block;
+    padding: 10px 4px;
+    font-size: 16px;
+  }
+  .exports button + button {
+    padding-left: 12px;
+    border-left: var(--rule);
+  }
+  .exports svg,
+  .hint {
+    display: none;
+  }
+  small {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+  }
+  footer {
+    font-size: 12px;
+  }
+}
