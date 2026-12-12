@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T19:32:09Z",
+  "title": "Design System: Spinn",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Paper white",
+        "canonical": "#fafafa",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#111",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "Primary hover",
+        "canonical": "#dedede",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "stage": {
+        "role": "neutral",
+        "displayName": "Stage",
+        "canonical": "#0a0a0a",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted gray",
+        "canonical": "#a1a1a1",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#2c2c2c",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "playback": {
+        "role": "neutral",
+        "displayName": "Playback charcoal",
+        "canonical": "#191919",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "rim": {
+        "role": "neutral",
+        "displayName": "Gray rim",
+        "canonical": "#383838",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Hover charcoal",
+        "canonical": "#222",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "error": {
+        "role": "error",
+        "displayName": "Pale red",
+        "canonical": "#ffadad",
+        "tonalRamp": [
+          "oklch(15% 0.025 20)",
+          "oklch(26% 0.06 20)",
+          "oklch(38% 0.09 20)",
+          "oklch(49% 0.12 20)",
+          "oklch(61% 0.13 20)",
+          "oklch(72% 0.11 20)",
+          "oklch(84% 0.075 20)",
+          "oklch(95% 0.02 20)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Wordmark pairs the tightest tracking and heaviest weight with the 30px record mark."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Body sets the default text and inline errors."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Action identifies the artwork picker, format names, and Cancel."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Caption identifies the current image, local processing, instructions, and progress."
+      },
+      "detail": {
+        "displayName": "Detail",
+        "purpose": "Detail describes each export and fits the local processing note into compact headers."
+      }
+    },
+    "shadows": [
+
+    ],
+    "motion": [
+      {
+        "name": "spin",
+        "value": "6s linear infinite",
+        "purpose": "Rotate the record once per loop."
+      },
+      {
+        "name": "button",
+        "value": "background-color 150ms ease-out",
+        "purpose": "Change the button background on hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "max-width",
+        "value": "480px"
+      },
+      {
+        "name": "max-height",
+        "value": "710px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Choose artwork",
+      "kind": "button",
+      "refersTo": "button-choose",
+      "description": "Open the image picker.",
+      "html": "<button class=\"ds-choose\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4\"/></svg>Choose artwork</button>",
+      "css": ".ds-choose{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;border-radius:10px;padding:0;background:transparent;color:#fafafa;font:500 14px Geist,sans-serif;cursor:pointer;transition:background-color 150ms ease-out;background:#fafafa;color:#111;border-radius:24px;padding:0 22px}@media(hover:hover){.ds-choose:hover:enabled{background:#dedede}}.ds-choose:active:enabled{background:#dedede}.ds-choose:focus-visible{outline:2px solid white;outline-offset:3px}.ds-choose:disabled{opacity:.5;cursor:default}"
+    },
+    {
+      "name": "Pause",
+      "kind": "button",
+      "refersTo": "button-playback",
+      "description": "Pause the spinning record.",
+      "html": "<button class=\"ds-playback\" aria-label=\"Pause\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M6 5H10V19H6ZM14 5H18V19H14Z\"/></svg></button>",
+      "css": ".ds-playback{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;border-radius:10px;padding:0;background:transparent;color:#fafafa;font:500 14px Geist,sans-serif;cursor:pointer;transition:background-color 150ms ease-out;width:44px;border:1px solid #383838;border-radius:24px;background:#191919}@media(hover:hover){.ds-playback:hover:enabled{background:#222}}.ds-playback:active:enabled{background:#222}.ds-playback:focus-visible{outline:2px solid white;outline-offset:3px}.ds-playback:disabled{opacity:.5;cursor:default}"
+    },
+    {
+      "name": "Save WebM",
+      "kind": "button",
+      "refersTo": "button-export",
+      "description": "Save the transparent video loop.",
+      "html": "<button class=\"ds-export\"><span class=\"ds-format\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3\"/></svg>WebM</span><small class=\"ds-detail\">6s loop · Transparent</small></button>",
+      "css": ".ds-export{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;border-radius:10px;padding:0;background:transparent;color:#fafafa;font:500 14px Geist,sans-serif;cursor:pointer;transition:background-color 150ms ease-out;flex-direction:column;gap:5px;padding:10px 0;width:100%;max-width:160px}@media(hover:hover){.ds-export:hover:enabled{background:#222}}.ds-export:active:enabled{background:#222}.ds-export:focus-visible{outline:2px solid white;outline-offset:3px}.ds-export:disabled{opacity:.5;cursor:default}.ds-format{display:flex;align-items:center;gap:8px}.ds-detail{font:400 12px Geist,sans-serif;color:var(--muted,#a1a1a1)}"
+    },
+    {
+      "name": "Cancel",
+      "kind": "button",
+      "refersTo": "button-cancel",
+      "description": "Stop video preparation.",
+      "html": "<button class=\"ds-cancel\">Cancel</button>",
+      "css": ".ds-cancel{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;border-radius:10px;padding:0;background:transparent;color:#fafafa;font:500 14px Geist,sans-serif;cursor:pointer;transition:background-color 150ms ease-out;color:white;text-decoration:underline;text-underline-offset:3px}@media(hover:hover){.ds-cancel:hover:enabled{background:#222}}.ds-cancel:active:enabled{background:#222}.ds-cancel:focus-visible{outline:2px solid white;outline-offset:3px}.ds-cancel:disabled{opacity:.5;cursor:default}"
+    },
+    {
+      "name": "Image error",
+      "kind": "custom",
+      "refersTo": "alert",
+      "description": "Preserve the previous artwork when an image fails to open.",
+      "html": "<p role=\"alert\" class=\"ds-error\">Spinn could not open this image. Previous artwork kept.</p>",
+      "css": ".ds-error{margin:10px 0 0;font:400 14px/1.4 Geist,sans-serif;text-align:center;overflow-wrap:anywhere;color:#ffadad}"
+    },
+    {
+      "name": "Sample record",
+      "kind": "custom",
+      "refersTo": "record",
+      "description": "Preview the sample label and vinyl grooves.",
+      "html": "<div class=\"ds-record\" role=\"img\" aria-label=\"Vinyl record\"><div class=\"ds-label\"></div></div>",
+      "css": ".ds-record{position:relative;width:min(86%,360px);aspect-ratio:1;margin:auto;border-radius:50%;border:1px solid #77736c;background:conic-gradient(from -26deg,transparent,rgba(255,249,242,.03) 12.6%,rgba(255,249,242,.19) 16.6%,transparent 29%,transparent 50%,rgba(255,249,242,.03) 62.6%,rgba(255,249,242,.19) 66.6%,transparent 79%),repeating-radial-gradient(circle closest-side,#090909 0 1.18%,#242321 1.18% 1.61%);mask:radial-gradient(circle closest-side,transparent 2.79%,black 2.8%);animation:ds-spin 6s linear infinite}.ds-label{position:absolute;inset:30.54%;border-radius:50%;background:radial-gradient(circle closest-side at 68% 28%,#fff790 0 46.43%,transparent 46.7%) center/100% 100% no-repeat,repeating-radial-gradient(circle farthest-corner at 10% 115%,#411969 0 8%,#ff5443 8% 16%,#ffb54c 16% 21%)}@keyframes ds-spin{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.ds-record{animation-play-state:paused}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The record on a dark turntable",
+    "overview": "The record takes the center of the screen. Its grooves catch the light as the cover art turns. The surrounding space stays dark and still.\n\nA small header leaves room for the record. A light artwork button draws the eye below the label. Three equal download buttons let producers compare the formats at a glance.",
+    "keyCharacteristics": [
+      "One face-on record with a circular center label.",
+      "A near-black workspace with monochrome controls.",
+      "A compact row for playback and artwork selection above three export choices."
+    ],
+    "rules": [
+      {
+        "name": "The Cover Art Rule",
+        "body": "Keep the sample label colors inside the record. The controls retain their colors when the producer replaces the artwork.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do center the record above the controls at every viewport size.",
+      "Do keep the artwork button visible when the drop hint disappears.",
+      "Do show the background of each format next to its size or duration."
+    ],
+    "donts": [
+      "Don't tint the controls with colors from the center label.",
+      "Don't draw the studio background into transparent PNG or WebM exports.",
+      "Don't change the preview angle when the producer pauses the record."
+    ]
+  }
+}
