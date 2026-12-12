@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test';
 
-// Sample the charcoal and the black rim on both sides of a 1080-pixel diameter line.
-export function expectRecordEdges(redAt: (position: number) => number) {
-  for (const position of [60, 1019]) expect(redAt(position)).toBeGreaterThan(40);
-  for (const position of [80, 999]) expect(redAt(position)).toBeLessThan(40);
+// Allow minor compression artifacts in the WebM alpha channel.
+export function expectRecordEdges(alphaAt: (position: number) => number) {
+  for (const x of [0, 60, 540, 1019, 1079]) expect(alphaAt(x)).toBeLessThan(10);
+  for (const x of [80, 385, 695, 999]) expect(alphaAt(x)).toBeGreaterThan(245);
 }

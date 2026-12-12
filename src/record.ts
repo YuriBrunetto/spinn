@@ -1,7 +1,6 @@
 export const width = 1080;
 export const storyHeight = 1920;
 export const seconds = 6;
-export const charcoal = '#343331';
 
 const labelRadius = 181;
 const labelDiameter = labelRadius * 2;
@@ -13,36 +12,31 @@ function canvas(width: number, height: number) {
   return surface.getContext('2d')!;
 }
 
-// A miniature sunset print for the sample center label.
-function sunset() {
-  const ctx = canvas(labelDiameter, labelDiameter);
-  ctx.translate(labelRadius, labelRadius);
-  ctx.fillStyle = '#ff6534';
-  ctx.fillRect(-200, -200, 400, 400);
-  ctx.fillStyle = '#ffe498';
-  ctx.beginPath();
-  ctx.arc(49, -63, 80, 0, Math.PI * 2);
-  ctx.fill();
-  for (const [index, color] of ['#e43423', '#832041', '#41205e', '#141638'].entries()) {
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.moveTo(-200, 200);
-    for (let x = -200; x <= 200; x++) {
-      const y = index * 41 + 38 * Math.sin(x / 74 + index) + 9 * Math.sin(x / 24 + index);
-      ctx.lineTo(x, y);
+function sampleLabel(ctx: CanvasRenderingContext2D) {
+  const bands = [
+    [0.21, '#ffb54c'],
+    [0.16, '#ff5443'],
+    [0.08, '#411969'],
+  ] as const;
+  const radius = Math.hypot(0.9, 1.15) * labelDiameter;
+  for (let repeat = 4; repeat >= 0; repeat--) {
+    for (const [end, color] of bands) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(
+        -0.4 * labelDiameter,
+        0.65 * labelDiameter,
+        radius * (repeat * 0.21 + end),
+        0,
+        2 * Math.PI,
+      );
+      ctx.fill();
     }
-    ctx.lineTo(200, 200);
-    ctx.fill();
   }
-  const print = ctx.getImageData(0, 0, labelDiameter, labelDiameter);
-  let seed = 1;
-  for (let i = 0; i < print.data.length; i += 4) {
-    seed = (seed * 16807) % 2147483647;
-    const grain = (seed / 2147483647) * 42 - 21;
-    for (let j = 0; j < 3; j++) print.data[i + j] += grain;
-  }
-  ctx.putImageData(print, 0, 0);
-  return ctx.canvas;
+  ctx.fillStyle = '#fff790';
+  ctx.beginPath();
+  ctx.arc(0.18 * labelDiameter, -0.22 * labelDiameter, 0.13 * labelDiameter, 0, 2 * Math.PI);
+  ctx.fill();
 }
 
 export function record(image?: HTMLImageElement) {
@@ -58,12 +52,12 @@ export function record(image?: HTMLImageElement) {
   ctx.strokeStyle = '#77736c';
   ctx.lineWidth = 2;
   ctx.stroke();
-  for (let r = 206; r < 458; r += 4.2) {
+  for (let r = 206; r < 458; r += 7.5) {
     circle(r);
     ctx.strokeStyle = 'rgba(200,195,185,' + (0.11 + 0.05 * Math.sin(r * 3.8)) + ')';
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = 2;
     ctx.stroke();
-    if (r % 60 < 4.2) r += 6;
+    if (r % 60 < 7.5) r += 6;
   }
   const sheen = ctx.createConicGradient(-0.45, 0, 0);
   for (const start of [0, 0.5]) {
@@ -101,12 +95,14 @@ export function record(image?: HTMLImageElement) {
       labelDiameter,
     );
   } else {
-    ctx.drawImage(sunset(), -labelRadius, -labelRadius);
+    sampleLabel(ctx);
   }
   ctx.restore();
   circle(13);
-  ctx.fillStyle = charcoal;
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.fillStyle = '#000';
   ctx.fill();
+  ctx.globalCompositeOperation = 'source-over';
   ctx.strokeStyle = '#161312';
   ctx.stroke();
   return ctx.canvas;
@@ -117,8 +113,7 @@ export function frame(height: number) {
   return {
     canvas: ctx.canvas,
     draw(recordCanvas: HTMLCanvasElement, turns: number) {
-      ctx.fillStyle = charcoal;
-      ctx.fillRect(0, 0, width, height);
+      ctx.clearRect(0, 0, width, height);
       ctx.save();
       ctx.translate(width / 2, height / 2);
       ctx.rotate(turns * Math.PI * 2);

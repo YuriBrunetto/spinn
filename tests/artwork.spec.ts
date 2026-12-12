@@ -31,13 +31,14 @@ test('a corrupt replacement preserves the centered crop and save controls', asyn
     [0, 255, 0, 255],
     [0, 255, 0, 255],
   ]);
-  for (const action of [/Save JPG/, /Save video/]) {
+  for (const type of ['PNG', 'WebM']) {
     const download = page.waitForEvent('download');
-    await page.getByRole('button', { name: action }).click();
+    await page.getByRole('button', { name: `Save ${type}` }).click();
     const file = await (await download).path();
     const strip = execFileSync('ffmpeg', [
       '-v',
       'error',
+      ...(type === 'WebM' ? ['-c:v', 'libvpx-vp9'] : []),
       '-i',
       file,
       '-frames:v',
@@ -45,12 +46,12 @@ test('a corrupt replacement preserves the centered crop and save controls', asyn
       '-vf',
       'crop=1080:2:0:(ih-2)/2',
       '-pix_fmt',
-      'rgb24',
+      'rgba',
       '-f',
       'rawvideo',
       '-',
     ]);
-    for (const x of [385, 695]) expect(strip[x * 3 + 1]).toBeGreaterThan(225);
-    expectRecordEdges((x) => strip[x * 3]);
+    for (const x of [385, 695]) expect(strip[x * 4 + 1]).toBeGreaterThan(225);
+    expectRecordEdges((x) => strip[x * 4 + 3]);
   }
 });
