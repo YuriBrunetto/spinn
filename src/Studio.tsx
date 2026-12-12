@@ -14,24 +14,24 @@ function download(blob: Blob, filename: string) {
 export default function Studio() {
   const picker = useRef<HTMLInputElement>(null);
   const selection = useRef(0);
-  const [name, setName] = useState('Sample record');
   const [dragging, setDragging] = useState(false);
   const preview = useRef<HTMLCanvasElement>(null);
-  const [disc, setDisc] = useState<HTMLCanvasElement>();
+  const [current, setCurrent] = useState<{ canvas: HTMLCanvasElement; name: string }>();
+  const recordCanvas = current?.canvas;
   const [paused, setPaused] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
-    setDisc(record());
+    setCurrent({ canvas: record(), name: 'Sample record' });
     setPaused(matchMedia('(prefers-reduced-motion: reduce)').matches);
   }, []);
 
   useEffect(() => {
     const ctx = preview.current!.getContext('2d')!;
     ctx.clearRect(0, 0, width, width);
-    if (disc) ctx.drawImage(disc, 0, 0);
-  }, [disc]);
+    if (recordCanvas) ctx.drawImage(recordCanvas, 0, 0);
+  }, [recordCanvas]);
 
   async function choose(file?: File) {
     if (!file) return;
@@ -41,8 +41,7 @@ export default function Studio() {
     try {
       await image.decode();
       if (id !== selection.current) return;
-      setDisc(record(image));
-      setName(file.name);
+      setCurrent({ canvas: record(image), name: file.name });
       setError('');
     } catch {
       if (id === selection.current)
@@ -53,10 +52,10 @@ export default function Studio() {
   }
 
   function saveCover() {
-    if (!disc) return;
+    if (!recordCanvas) return;
     setError('');
     const cover = frame(width);
-    cover.draw(disc, 0);
+    cover.draw(recordCanvas, 0);
     cover.canvas.toBlob(
       (blob) => {
         if (blob) download(blob, 'spinn.jpg');
@@ -68,12 +67,12 @@ export default function Studio() {
   }
 
   async function saveVideo() {
-    if (!disc) return;
+    if (!recordCanvas) return;
     setBusy(true);
     setError('');
     try {
       const { video } = await import('./video');
-      download(await video(disc), 'spinn.mp4');
+      download(await video(recordCanvas), 'spinn.mp4');
     } catch {
       setError('This browser could not create the MP4. Try another browser or save the JPG.');
     } finally {
@@ -111,9 +110,9 @@ export default function Studio() {
           />
         </div>
         <figcaption>
-          <span>{name}</span>
+          <span>{current?.name ?? 'Sample record'}</span>
           <button
-            disabled={!disc}
+            disabled={!recordCanvas}
             className={paused ? 'resume' : 'pause'}
             onClick={() => setPaused(!paused)}
           >
@@ -132,7 +131,7 @@ export default function Studio() {
             event.target.value = '';
           }}
         />
-        <button className="choose" disabled={!disc} onClick={() => picker.current?.click()}>
+        <button className="choose" disabled={!recordCanvas} onClick={() => picker.current?.click()}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 16V3m-6 6 6-6 6 6M4 15v5h16v-5" />
           </svg>
@@ -140,11 +139,11 @@ export default function Studio() {
         </button>
         <p className="hint">or drop an image onto the record</p>
         <div className="exports">
-          <button disabled={!disc} onClick={saveCover}>
+          <button disabled={!recordCanvas} onClick={saveCover}>
             Save JPG<small>SoundCloud · Square</small>
             <DownloadIcon />
           </button>
-          <button disabled={!disc || busy} onClick={saveVideo}>
+          <button disabled={!recordCanvas || busy} onClick={saveVideo}>
             <span>{busy ? 'Preparing video…' : 'Save video'}</span>
             <small>Instagram Stories · 6 sec</small>
             <DownloadIcon />

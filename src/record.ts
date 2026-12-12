@@ -3,6 +3,9 @@ export const storyHeight = 1920;
 export const seconds = 6;
 export const charcoal = '#343331';
 
+const labelRadius = 181;
+const labelDiameter = labelRadius * 2;
+
 function canvas(width: number, height: number) {
   const surface = document.createElement('canvas');
   surface.width = width;
@@ -12,8 +15,8 @@ function canvas(width: number, height: number) {
 
 // A miniature sunset print for the sample center label.
 function sunset() {
-  const ctx = canvas(362, 362);
-  ctx.translate(181, 181);
+  const ctx = canvas(labelDiameter, labelDiameter);
+  ctx.translate(labelRadius, labelRadius);
   ctx.fillStyle = '#ff6534';
   ctx.fillRect(-200, -200, 400, 400);
   ctx.fillStyle = '#ffe498';
@@ -31,7 +34,7 @@ function sunset() {
     ctx.lineTo(200, 200);
     ctx.fill();
   }
-  const print = ctx.getImageData(0, 0, 362, 362);
+  const print = ctx.getImageData(0, 0, labelDiameter, labelDiameter);
   let seed = 1;
   for (let i = 0; i < print.data.length; i += 4) {
     seed = (seed * 16807) % 2147483647;
@@ -79,16 +82,26 @@ export function record(image?: HTMLImageElement) {
   circle(461);
   ctx.fillStyle = sheen;
   ctx.fill();
-  circle(181);
+  circle(labelRadius);
   ctx.save();
   ctx.clip();
   if (image) {
     const { naturalWidth: w, naturalHeight: h } = image;
     const side = Math.min(w, h);
     if (!side) throw new Error('Empty image');
-    ctx.drawImage(image, (w - side) / 2, (h - side) / 2, side, side, -181, -181, 362, 362);
+    ctx.drawImage(
+      image,
+      (w - side) / 2,
+      (h - side) / 2,
+      side,
+      side,
+      -labelRadius,
+      -labelRadius,
+      labelDiameter,
+      labelDiameter,
+    );
   } else {
-    ctx.drawImage(sunset(), -181, -181);
+    ctx.drawImage(sunset(), -labelRadius, -labelRadius);
   }
   ctx.restore();
   circle(13);
@@ -103,13 +116,13 @@ export function frame(height: number) {
   const ctx = canvas(width, height);
   return {
     canvas: ctx.canvas,
-    draw(disc: HTMLCanvasElement, turns: number) {
+    draw(recordCanvas: HTMLCanvasElement, turns: number) {
       ctx.fillStyle = charcoal;
       ctx.fillRect(0, 0, width, height);
       ctx.save();
       ctx.translate(width / 2, height / 2);
       ctx.rotate(turns * Math.PI * 2);
-      ctx.drawImage(disc, -width / 2, -width / 2);
+      ctx.drawImage(recordCanvas, -width / 2, -width / 2);
       ctx.restore();
     },
   };

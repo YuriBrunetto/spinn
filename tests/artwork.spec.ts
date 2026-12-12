@@ -1,3 +1,4 @@
+import { expectRecordEdges } from './edges';
 import { execFileSync } from 'node:child_process';
 import { test, expect } from '@playwright/test';
 
@@ -50,7 +51,6 @@ test('a corrupt replacement preserves the centered crop and save controls', asyn
       '-',
     ]);
     for (const x of [385, 695]) expect(strip[x * 3 + 1]).toBeGreaterThan(225);
-    for (const x of [60, 1019]) expect(strip[x * 3]).toBeGreaterThan(40);
-    for (const x of [80, 999]) expect(strip[x * 3]).toBeLessThan(40);
+    expectRecordEdges((x) => strip[x * 3]);
   }
 });

@@ -17,3 +17,7 @@ Use Node.js 24 and npm. Run `npm ci`, then `npm run dev`. Open the local URL tha
 Install Google Chrome and FFmpeg with ffprobe. Run `npx playwright install webkit` once. Run `npm run typecheck` and `npm test`. The tests build the production site and use port 4173.
 
 The mobile tests use WebKit at a phone viewport. For release checks, save a clip on iPhone Safari and another on desktop Chrome. Open both in Instagram Stories on the iPhone. Check the disc edges, upright first frame, and complete clockwise turn. Check the JPG in SoundCloud at thumbnail size.
+
+## License
+
+Spinn uses the [MIT License](LICENSE).

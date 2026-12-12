@@ -1,7 +1,7 @@
 import { BufferTarget, CanvasSource, Mp4OutputFormat, Output } from 'mediabunny';
 import { frame, seconds, storyHeight } from './record';
 
-export async function video(disc: HTMLCanvasElement) {
+export async function video(recordCanvas: HTMLCanvasElement) {
   const story = frame(storyHeight);
   const fps = 30;
   const target = new BufferTarget();
@@ -11,7 +11,7 @@ export async function video(disc: HTMLCanvasElement) {
   try {
     await output.start();
     for (let i = 0; i < seconds * fps; i++) {
-      story.draw(disc, i / (seconds * fps));
+      story.draw(recordCanvas, i / (seconds * fps));
       await source.add(i / fps, 1 / fps);
     }
     await output.finalize();

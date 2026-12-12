@@ -1,3 +1,4 @@
+import { expectRecordEdges } from './edges';
 import { test, expect } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 
@@ -20,8 +21,7 @@ test('save a square cover before video and after an encoder failure', async ({ p
     );
     expect(rgb.length).toBe(1080 * 1080 * 3);
     for (const point of [(d: number) => d + 540 * 1080, (d: number) => 540 + d * 1080]) {
-      for (const d of [60, 1019]) expect(rgb[point(d) * 3]).toBeGreaterThan(40);
-      for (const d of [80, 999]) expect(rgb[point(d) * 3]).toBeLessThan(40);
+      expectRecordEdges((d) => rgb[point(d) * 3]);
     }
   }
 });
