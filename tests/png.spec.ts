@@ -5,12 +5,15 @@ import { execFileSync } from 'node:child_process';
 test('save a square cover before video and after an encoder failure', async ({ page }) => {
   await page.addInitScript(() => Reflect.deleteProperty(window, 'VideoEncoder'));
   await page.goto('/');
+  const exportButton = page.getByRole('button', { name: 'Export', exact: true });
   const save = page.getByRole('button', { name: /Save PNG/ });
   for (const attempt of [1, 2]) {
     if (attempt === 2) {
+      await exportButton.click();
       await page.getByRole('button', { name: /Save WebM/ }).click();
       await expect(page.getByRole('alert')).toContainText('WebM');
     }
+    await exportButton.click();
     const download = page.waitForEvent('download');
     await save.click();
     const result = await download;

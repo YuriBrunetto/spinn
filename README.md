@@ -1,6 +1,8 @@
 # Spinn
 
-Choose cover art to put it on a spinning vinyl record. The browser creates each file on your device.
+Turn cover art into a still image or a video of a spinning record. The artwork fills the disc.
+
+Spinn centers your artwork by default. Use **Adjust artwork** to move or zoom the crop. Select **Export** to choose a file format. The browser creates each file on your device.
 
 | Download | Dimensions | Background | Use |
 | --- | --- | --- | --- |
@@ -8,7 +10,7 @@ Choose cover art to put it on a spinning vinyl record. The browser creates each 
 | WebM (VP9) | 1080 × 1920 | Transparent | Video overlay in an editor that supports WebM alpha |
 | MP4 (H.264) | 1080 × 1920 | Black | Posting a finished video |
 
-Both videos are silent and make one clockwise turn in six seconds. Each file starts upright, even if you pause the record at another angle. Some players display transparent pixels as black. Check the WebM over a colored layer in a compatible editor.
+Both videos are silent and make one clockwise turn in 15 seconds. Each file starts upright, even if you pause the record at another angle. Some players display transparent pixels as black. Check the WebM over a colored layer in a compatible editor.
 
 ## Run locally
 
@@ -16,9 +18,9 @@ Use Node.js 24 and npm. Run `npm ci`, then `npm run dev`. Open the local URL tha
 
 ## How the page works
 
-1. Waku prerenders the home page. The client component draws the sample after React starts in the browser. CSS rotates the complete disc once every six seconds.
-2. The picker and drop target decode files locally. Each successful selection creates one disc with a centered crop. The preview and both exports use that disc. No server action receives the image.
-3. The PNG uses the upright disc directly. Video downloads load Mediabunny and use WebCodecs to encode 180 frames at 30 fps. WebM preserves alpha. MP4 adds black behind each frame. Use HTTPS or localhost. If an encoder is unavailable, the PNG remains available.
+1. Waku prerenders the home page. The client component draws the sample after React starts in the browser. The preview shows one clockwise turn every 15 seconds.
+2. The picker and drop target decode files locally. Each successful selection starts with a centered crop. The preview and downloads use the same applied crop. No server action receives the image.
+3. The PNG uses the upright record. Video downloads load Mediabunny and use WebCodecs to encode 450 frames at 30 fps. WebM preserves alpha. MP4 adds black behind each frame. Use HTTPS or localhost. If an encoder is unavailable, the PNG remains available.
 
 ## Verify
 

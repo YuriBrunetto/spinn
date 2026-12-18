@@ -34,7 +34,8 @@ export async function video(
         context.fillRect(0, 0, story.canvas.width, story.canvas.height);
         context.restore();
       }
-      await source.add(i / fps, 1 / fps);
+      // WebKit skipped the first VP9 delta frame at 33 ms. Keep this keyframe until the loop test passes without it.
+      await source.add(i / fps, 1 / fps, transparent && i === 1 ? { keyFrame: true } : undefined);
     }
     signal?.throwIfAborted();
     await output.finalize();

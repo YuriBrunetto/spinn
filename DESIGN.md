@@ -1,11 +1,12 @@
 ---
 name: Spinn
-description: A centered vinyl record with compact controls on a near-black background.
+description: A centered record on an open black canvas with a floating artwork toolbar.
 colors:
   primary: "#fafafa"
   ink: "#111"
   primary-hover: "#dedede"
-  stage: "#0a0a0a"
+  stage: "#000000"
+  toolbar: "#191919"
   muted: "#a1a1a1"
   line: "#2c2c2c"
   playback: "#191919"
@@ -65,11 +66,18 @@ components:
   button-playback-hover:
     backgroundColor: "{colors.hover}"
   button-export:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.ink}"
+    typography: "{typography.action}"
+    rounded: "{rounded.capsule}"
+  button-export-hover:
+    backgroundColor: "{colors.primary-hover}"
+  button-format:
     textColor: "{colors.primary}"
     typography: "{typography.action}"
     rounded: "{rounded.button}"
     padding: "10px 0"
-  button-export-hover:
+  button-format-hover:
     backgroundColor: "{colors.hover}"
   button-cancel:
     textColor: "{colors.white}"
@@ -88,17 +96,9 @@ components:
 
 ## Overview
 
-**Creative North Star: "The record on a dark turntable"**
+The record takes the center of the screen. The cover art fills the disc and turns against pure black.
 
-The record takes the center of the screen. Its grooves catch the light as the cover art turns. The surrounding space stays dark and still.
-
-A small header leaves room for the record. A light artwork button draws the eye below the label. Three equal download buttons let producers compare the formats at a glance.
-
-**Key Characteristics:**
-
-- One face-on record with a circular center label.
-- A near-black workspace with monochrome controls.
-- A compact row for playback and artwork selection above three export choices.
+The floating toolbar groups playback and artwork controls below the record. The header provides a separate Export menu.
 
 ## Colors
 
@@ -106,15 +106,15 @@ The cover art supplies the color. The controls use shades of gray, with pale red
 
 ### Primary
 
-- **Paper white** fills the artwork button and marks primary text and icons elsewhere.
-- **Ink** keeps the artwork button legible over paper white and its darker hover shade.
+- **Paper white** fills the artwork and Export buttons and marks primary text and icons elsewhere.
+- **Ink** keeps both buttons legible over paper white and its darker hover shade.
 
 ### Neutral
 
 - **Stage** extends to every edge of the viewport.
 - **Muted gray** identifies filenames, hints, status messages, and export details.
-- **Line** separates the controls from the downloads.
-- **Playback charcoal** and its **gray rim** distinguish the round playback button from the stage.
+- **Line** separates groups in the Export menu.
+- **Charcoal** groups the floating toolbar controls against the black stage.
 - **Hover charcoal** appears under enabled secondary actions on devices that support hover.
 - **White** marks keyboard focus, the drop target, and Cancel.
 
@@ -122,7 +122,7 @@ The cover art supplies the color. The controls use shades of gray, with pale red
 
 Use **pale red** for inline errors. Include text that identifies the failure and explains what the producer can do next.
 
-**The Cover Art Rule.** Keep the sample label colors inside the record. The controls retain their colors when the producer replaces the artwork.
+**The Cover Art Rule.** Keep the artwork colors inside the record. The controls retain their colors when the producer replaces the artwork.
 
 ## Typography
 
@@ -134,68 +134,70 @@ Spinn serves Geist locally and falls back to sans-serif. Weight separates action
 - **Body** sets the default text and inline errors.
 - **Action** identifies the artwork picker, format names, and Cancel.
 - **Caption** identifies the current image, local processing, instructions, and progress.
-- **Detail** describes each export and fits the local processing note into compact headers.
+- **Detail** describes each export and shows the loop duration and frame rate.
 
 ## Layout
 
-The header places Spinn at the left and the privacy note at the right. Use 24px vertical padding and horizontal padding of `clamp(18px, 3vw, 48px)`.
+Place Spinn at the left of the header. Place the privacy note and the white **Export** button at the right. Open the export popover below the button.
 
-Center the studio in the remaining space. Limit the controls to 480px with at least 16px on each side. Center the square preview independently so it can extend past the controls.
+Center the record on the black canvas. Float the charcoal toolbar at the bottom center. Respect the bottom safe area. Keep feedback below the toolbar and let long messages wrap.
 
-| Dimension | Standard | Compact |
-| --- | --- | --- |
-| Preview width | `clamp(210px, min(60svh, 99vw), 550px)` | `clamp(200px, min(99vw, 100svh - 300px), 440px)` |
-| Header vertical padding | 24px | 16px |
-| Space above and below the export divider | 28px and 14px | 20px and 10px |
-
-Use compact spacing at widths up to 480px or heights up to 710px. Stack the two export details on separate lines. Keep all three formats in one row. Respect the bottom safe area. Hide the drop hint when the primary pointer is coarse.
+On small screens, center the filename and loop details above the toolbar. Hide the header privacy note. Keep the note in the export popover.
 
 ## Elevation & Depth
 
-The studio uses no box shadows. A thin divider separates the two rows of controls. Concentric grooves and two opposing reflections give the vinyl depth. Keep these reflections on the rotating canvas.
+Subtle paper grain and imperfections turn with the artwork. A stationary light reveals a faint embossed ring around the spindle hole.
 
 ## Shapes
 
-The record, center label, spindle hole, and playback button share a circular outline. The artwork button has fully rounded ends. Export and Cancel buttons show smaller rounded corners on hover. Use a 1px border for the playback rim and export divider.
+The record, spindle hole, and playback button share a circular outline. The toolbar, artwork button, and header Export button have fully rounded ends. The export actions and Cancel button have smaller rounded corners.
 
 ## Components
 
 ### Record preview
 
-The preview shows the same record that Spinn exports. On the 1080px square canvas, the record radius is 465px. Center the largest square crop inside a label with a radius of 181px. Cut a transparent hole with a radius of 13px.
+The preview matches the MP4 record on pure black. Center the record. Set the disc diameter to 82% of the frame width. Set the spindle hole diameter to 7.5% of the disc diameter.
 
-Rotate the complete record clockwise at a constant speed, once every six seconds. Start paused when the device requests reduced motion. During a drag, inset a 2px dashed white outline by 16px. Change the caption to “Drop artwork here”.
+Rotate the complete record clockwise at a constant speed, once every 15 seconds. Start paused when the device requests reduced motion. During a drag, inset a 2px dashed white outline by 16px. Change the caption to “Drop artwork here”.
 
 ### Playback and artwork
 
-Place the 44px playback circle to the left of **Choose artwork**. Leave 10px between them. Show the action available next, either Pause or Resume. Keep the filename above both buttons. Truncate long filenames with an ellipsis.
+Show Pause or Resume at the left of the toolbar. Show the filename above `15s loop · 30 fps` beside the playback button. Truncate long filenames with an ellipsis.
+
+Use a white **Choose artwork** button. Change its label to **Replace artwork** after a successful upload. Show the crop icon after upload with the accessible name **Adjust artwork**.
 
 All buttons have a minimum height of 44px. On hover, transition the background over 150ms with ease-out. Keyboard focus adds a 2px white outline with a 3px offset. Disabled buttons retain half opacity and ignore hover.
 
-### Downloads
+### Artwork crop
 
-Place a 16px download icon beside each format name. Leave 5px between the name and the details. List the formats in this order.
+Start with a centered crop. **Adjust artwork** pauses the preview and shows the record upright. Keep the spindle hole visible. Support drag to move the image and pinch or a slider to zoom. Keep the artwork across the full disc. Provide Reset, Apply, and Cancel.
+
+The editing controls replace the playback and artwork toolbar while the crop editor is open.
+
+### Export menu
+
+Use a native popover at the top right. Stack the format actions vertically in the order below. Show the privacy note inside the popover.
 
 | Format | Detail | Output |
 | --- | --- | --- |
 | PNG | Square · Transparent | 1080 × 1080 still |
-| WebM | 6s loop · Transparent | 1080 × 1920 video |
-| MP4 | 6s loop · Black | 1080 × 1920 video for posting |
+| WebM | 15s loop · Transparent | 1080 × 1920 video |
+| MP4 | 15s loop · Black | 1080 × 1920 video for posting |
 
 ### Progress and errors
 
-Show the video filename beside an underlined **Cancel** button below the downloads. Disable both video buttons during export. Keep PNG available. Place an image error near the picker and an export error below the downloads. Let long messages wrap.
+Show the video filename and **Cancel** below the toolbar. Disable both video actions during export. Keep PNG available. Show artwork and export errors below the toolbar.
 
 ## Do's and Don'ts
 
 ### Do:
 
 - **Do** center the record above the controls at every viewport size.
-- **Do** keep the artwork button visible when the drop hint disappears.
+- **Do** keep the artwork button visible on small screens.
 - **Do** show the background of each format next to its size or duration.
 
 ### Don't:
 
-- **Don't** tint the controls with colors from the center label.
+- **Don't** tint the controls with colors from the artwork.
 - **Don't** draw the studio background into transparent PNG or WebM exports.
 - **Don't** change the preview angle when the producer pauses the record.
