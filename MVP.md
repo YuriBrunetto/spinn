@@ -8,7 +8,7 @@ Open Spinn on a phone or desktop. The preview shows a sample record on pure blac
 
 Choosing an image replaces the sample with a centered circular crop. Square and rectangular images follow the same rule. The artwork fills the face of the record. The disc diameter is 82% of the frame width. The spindle hole diameter is 7.5% of the disc diameter.
 
-The record makes one clockwise turn every 15 seconds at a constant speed. Subtle paper grain and imperfections turn with the artwork. A stationary light reveals a faint embossed ring around the spindle hole. Preserve the artwork colors.
+The record makes one clockwise turn every 15 seconds at a constant speed. Subtle paper grain, creases, and imperfections turn with the artwork. A stationary light reveals a faint embossed ring around the spindle hole. Preserve the artwork colors.
 
 A button lets the producer pause and resume the preview. When the device requests reduced motion, the preview starts paused.
 

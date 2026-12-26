@@ -32,7 +32,7 @@ Verify local video export in iPhone Safari and desktop Chromium. Check MP4 clips
 
 - Start with a centered circular crop for square and rectangular cover art. Let producers move or zoom the crop while the record is upright. Use the applied crop in the preview and every download.
 - Center the face-on record. Fill 82% of the frame width with the disc. The spindle hole measures 7.5% of the disc diameter.
-- Turn the artwork and subtle paper grain clockwise once every 15 seconds. Keep the light that reveals the embossed ring stationary. Each export starts upright, regardless of the preview angle.
+- Turn the artwork and its subtle paper grain, creases, and imperfections clockwise once every 15 seconds. Keep the light that reveals the embossed ring stationary. Each export starts upright, regardless of the preview angle.
 - **Save PNG** produces a transparent 1080 × 1080 image with equal margins. The record occupies the same fraction of the frame width as in the portrait videos.
 - **Save WebM** preserves transparency. **Save MP4** fills transparent areas with pure black. Show the filename during preparation and allow cancellation. Target 1080 × 1920 pixels. Center the entire record with space above and below for Story text. Each silent 15-second clip loops at 30 fps and contains one full turn.
 - Replace the current artwork only after the new image opens. If it fails, explain the error and preserve the preview and available save actions.

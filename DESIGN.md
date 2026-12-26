@@ -146,7 +146,7 @@ On small screens, center the filename and loop details above the toolbar. Hide t
 
 ## Elevation & Depth
 
-Subtle paper grain and imperfections turn with the artwork. A stationary light reveals a faint embossed ring around the spindle hole.
+Subtle paper grain, creases, and imperfections turn with the artwork. A stationary light reveals a faint embossed ring around the spindle hole.
 
 ## Shapes
 

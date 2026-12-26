@@ -58,6 +58,80 @@ function sampleArtwork(ctx: CanvasRenderingContext2D) {
   ctx.fill();
 }
 
+// Thin creases and faint facets catch a light from the upper left like crumpled paper.
+function crumple(ctx: CanvasRenderingContext2D, random: () => number) {
+  const size = 420;
+  const folds: { x: number; y: number; shade: number; tiltX: number; tiltY: number }[] = [];
+  for (let tries = 0; folds.length < 36 && tries < 6000; tries++) {
+    const x = random(), y = random();
+    if (folds.some((fold) => Math.hypot(fold.x - x, fold.y - y) < 0.048)) continue;
+    folds.push({
+      x, y,
+      shade: random() * 2 - 1,
+      tiltX: (random() - 0.5) * 0.6,
+      tiltY: (random() - 0.5) * 0.6,
+    });
+  }
+  const layer = canvas(size, size);
+  const image = layer.createImageData(size, size);
+  const near = new Float32Array(size * size);
+  const second = new Float32Array(size * size);
+  const owner = new Int16Array(size * size);
+  for (let row = 0; row < size; row++) {
+    for (let col = 0; col < size; col++) {
+      const x = col / size, y = row / size;
+      let first = Infinity, next = Infinity, nearest = 0;
+      for (let i = 0; i < folds.length; i++) {
+        const fold = folds[i];
+        const distance = (fold.x - x) ** 2 + (fold.y - y) ** 2;
+        if (distance < first) {
+          next = first;
+          first = distance;
+          nearest = i;
+        } else if (distance < next) {
+          next = distance;
+        }
+      }
+      const index = row * size + col;
+      owner[index] = nearest;
+      near[index] = Math.sqrt(first);
+      second[index] = Math.sqrt(next);
+    }
+  }
+  for (let row = 2; row < size - 2; row++) {
+    for (let col = 2; col < size - 2; col++) {
+      const index = row * size + col;
+      const fold = folds[owner[index]];
+      const x = col / size, y = row / size;
+      const shade = fold.shade + fold.tiltX * (x - fold.x) + fold.tiltY * (y - fold.y);
+      const dx = (second[index + 1] - near[index + 1]) - (second[index - 1] - near[index - 1]);
+      const dy = (second[index + size] - near[index + size]) - (second[index - size] - near[index - size]);
+      const length = Math.hypot(dx, dy) || 1;
+      // A wide soft shadow overlaps a thin bright edge on the side that faces the light.
+      const side = (-0.72 * dx - 0.69 * dy) / length;
+      const gap = second[index] - near[index];
+      const wide = Math.max(0, 1 - gap / 0.020) ** 2;
+      const sharp = Math.max(0, 1 - gap / 0.0055) ** 2;
+      const sign = shade < 0 ? -1 : 1;
+      const alpha = shade * (sign > 0 ? 0.022 : 0.026) + sign
+        * (wide * 0.075 * (0.65 + 0.35 * side) + sharp * 0.11 * (0.5 + 0.5 * side));
+      const pixel = index * 4;
+      if (alpha > 0) {
+        image.data[pixel] = 255;
+        image.data[pixel + 1] = 250;
+        image.data[pixel + 2] = 240;
+      } else {
+        image.data[pixel] = 18;
+        image.data[pixel + 1] = 10;
+        image.data[pixel + 2] = 6;
+      }
+      image.data[pixel + 3] = Math.min(255, Math.abs(alpha) * 255);
+    }
+  }
+  layer.putImageData(image, 0, 0);
+  ctx.drawImage(layer.canvas, 0, 0, width, width);
+}
+
 // Reuse the same paper fibers and flecks for every crop and every frame.
 let paper: HTMLCanvasElement | undefined;
 function paperTexture() {
@@ -86,6 +160,7 @@ function paperTexture() {
       0.3 + random(), random() * Math.PI, 0, 2 * Math.PI);
     ctx.fill();
   }
+  crumple(ctx, random);
   paper = ctx.canvas;
   return paper;
 }
